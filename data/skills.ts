@@ -1,0 +1,81 @@
+import { Skill } from '../types';
+
+export const skillsData: Skill[] = [
+  {
+    name: 'Python',
+    category: 'language',
+    experience: 'Expert',
+    description: 'General purpose language used for backend service construction, automation scripting, and lightweight data analytics.',
+    projects: ['Intelligent File Organizer'],
+  },
+  {
+    name: 'C',
+    category: 'language',
+    experience: 'Intermediate',
+    description: 'System programming foundation used for hardware-level operations, memory optimization, and algorithmic problem-solving.',
+    projects: [],
+  },
+  {
+    name: 'Java',
+    category: 'language',
+    experience: 'Intermediate',
+    description: 'Object-oriented programming language, typically utilized for native desktop applications and backend web services.',
+    projects: [],
+  },
+  {
+    name: 'React',
+    category: 'frontend',
+    experience: 'Expert',
+    description: 'Modern component-based client framework. Used for crafting responsive, interactive single-page UIs with rich motion design.',
+    projects: ['Memory Lane', 'Bus Tracking System'],
+  },
+  {
+    name: 'Next.js',
+    category: 'frontend',
+    experience: 'Expert',
+    description: 'React-based meta-framework optimized for Server-Side Rendering (SSR), API route endpoints, and production performance.',
+    projects: ['Memory Lane'],
+  },
+  {
+    name: 'Tailwind CSS',
+    category: 'frontend',
+    experience: 'Expert',
+    description: 'Utility-first styling system used for rapid UI development and implementing highly structured customized style tokens.',
+    projects: ['Memory Lane', 'Bus Tracking System'],
+  },
+  {
+    name: 'Node.js',
+    category: 'backend',
+    experience: 'Advanced',
+    description: 'Javascript runtime used for developing scalable backend servers, real-time message routing, and developer CLI tools.',
+    projects: ['Bus Tracking System'],
+  },
+  {
+    name: 'SQL',
+    category: 'database',
+    experience: 'Advanced',
+    description: 'Relational query language used for database schema construction, transactional workflows, and analytic query aggregation.',
+    projects: ['Bus Tracking System'],
+  },
+  {
+    name: 'Firebase',
+    category: 'database',
+    experience: 'Intermediate',
+    description: 'Backend-as-a-service provider used for rapid user auth, serverless Firestore document storage, and assets file storage.',
+    projects: ['Memory Lane'],
+  },
+  {
+    name: 'Git',
+    category: 'tool',
+    experience: 'Expert',
+    description: 'Distributed version control system. Central to daily developer workflows, team branch merges, and release staging.',
+    projects: ['Memory Lane', 'Bus Tracking System', 'Intelligent File Organizer'],
+  },
+  {
+    name: 'GitHub',
+    category: 'tool',
+    experience: 'Expert',
+    description: 'Social codebase repository hosting. Leveraged for open source participation, automated actions, and continuous delivery.',
+    projects: ['Intelligent File Organizer'],
+  },
+];
