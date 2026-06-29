@@ -18,11 +18,14 @@ export default function Section({
   className,
   animate = true,
 }: SectionProps) {
+  const sectionClass = 'relative overflow-hidden border-b border-border/50';
+  const containerClass = 'py-20 md:py-28 lg:py-36';
+
   if (!animate) {
     return (
       <section
         id={id}
-        className={twMerge(clsx('py-16 md:py-24 lg:py-32 relative overflow-hidden', className))}
+        className={twMerge(clsx(sectionClass, containerClass, className))}
       >
         {children}
       </section>
@@ -30,13 +33,13 @@ export default function Section({
   }
 
   return (
-    <section id={id} className="relative overflow-hidden">
+    <section id={id} className={twMerge(clsx(sectionClass, className))}>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={twMerge(clsx('py-16 md:py-24 lg:py-32', className))}
+        className={containerClass}
       >
         {children}
       </motion.div>

@@ -9,7 +9,7 @@ export const projectsData: Project[] = [
     tech: ['React', 'Next.js', 'Firebase', 'Tailwind CSS', 'Framer Motion'],
     image: '/images/projects/memory_lane.jpg',
     github: 'https://github.com/dhaksh/memory-lane',
-    demo: 'https://memory-lane.vercel.app',
+    demo: 'https://memory-lane-class-of-25-29.vercel.app/',
     featured: true,
   },
   {
@@ -20,7 +20,7 @@ export const projectsData: Project[] = [
     tech: ['React', 'Node.js', 'SQL', 'Git', 'Tailwind CSS'],
     image: '/images/projects/bus_tracking.jpg',
     github: 'https://github.com/dhaksh/bus-tracker',
-    demo: 'https://bus-tracker.vercel.app',
+    demo: 'https://dhaksh-m.github.io/College-Bus-Tracking/',
     featured: true,
   },
   {

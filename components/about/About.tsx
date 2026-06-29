@@ -107,8 +107,8 @@ export default function About() {
             <motion.div variants={itemVariants} className="sm:col-span-2">
               <Card className="p-6 bg-gradient-to-br from-primary/10 to-secondary/5 border border-primary/20 relative overflow-hidden flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-white">Open to Opportunities</h4>
-                  <p className="text-xs text-muted mt-1">Looking for roles to solve real-world problems.</p>
+                  <h4 className="text-sm font-bold text-white">.  Open to Opportunities</h4>
+                  <p className="text-xs text-muted mt-1">.   Looking for roles to solve real-world problems.</p>
                 </div>
                 <div className="flex h-2.5 w-2.5 relative">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>

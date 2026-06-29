@@ -49,7 +49,7 @@ export default function Hero() {
 
             {/* Subtext description */}
             <p className="text-muted text-base sm:text-lg max-w-lg mt-2 leading-relaxed">
-              Hey, I&apos;m Dhaksh. I craft custom full-stack solutions, design rich 3D user experiences, and develop tools that matter. Explore my work below.
+              Hey, I&apos;m Dhaksh. An Engineer passionate about creating impactful software solutions. Explore my work below.
             </p>
 
             {/* Action buttons */}

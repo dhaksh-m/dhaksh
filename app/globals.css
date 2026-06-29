@@ -120,3 +120,26 @@ body {
 .text-glow {
   text-shadow: 0 0 15px rgba(125, 82, 253, 0.5);
 }
+
+/* Layout Improvements */
+section {
+    padding: 60px 10% 60px 10%; /* Adds a 10% gap on the left and right sides */
+    margin-bottom: 50px;        /* Space between sections */
+    box-sizing: border-box;     /* Ensures padding doesn't break the width */
+}
+
+/* Responsive adjustment for mobile phones */
+@media (max-width: 768px) {
+    section {
+        padding: 40px 5%;       /* Smaller gaps for mobile screens */
+    }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
