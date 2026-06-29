@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, FileText, Send, CheckCircle } from 'lucide-react';
+import { Mail, FileText, Send, CheckCircle, AlertCircle } from 'lucide-react'; // Added AlertCircle
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa6';
 import { socialsData } from '../../data/socials';
 import Section from '../ui/Section';
@@ -15,6 +15,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isError, setIsError] = useState(false); // Added error state
 
   const getIcon = (type: string) => {
     switch (type) {
@@ -31,24 +32,45 @@ export default function ContactSection() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
-    // Simulate API form submission
-    setTimeout(() => {
+    setIsSuccess(false);
+    setIsError(false);
+
+    // 1. Replace 'YOUR_ACCESS_KEY_HERE' with the key you get from Web3Forms
+    const ACCESS_KEY = 'a16e49f8-2ec4-43ec-b9a0-ce5ac1118fae'; 
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("access_key", ACCESS_KEY);
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("message", formData.message);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formDataToSend,
+      });
+
+      if (response.ok) {
+        setIsSuccess(true);
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setIsSuccess(false), 5000);
+      } else {
+        setIsError(true);
+      }
+    } catch (error) {
+      setIsError(true);
+    } finally {
       setIsSubmitting(false);
-      setIsSuccess(true);
-      setFormData({ name: '', email: '', message: '' });
-      // Reset success banner after 5 seconds
-      setTimeout(() => setIsSuccess(false), 5000);
-    }, 1500);
+    }
   };
 
   return (
     <Section id="contact" className="bg-background relative">
-      {/* Ambient aurora backlights */}
       <Glow variant="primary" className="w-[500px] h-[500px] top-[10%] left-[-10%] opacity-15" />
       <Glow variant="secondary" className="w-[450px] h-[450px] bottom-[10%] right-[-10%] opacity-10" />
 
@@ -67,7 +89,6 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto items-start">
           
-          {/* Social Channels Sheet (Left Column) */}
           <div className="lg:col-span-5 flex flex-col gap-6 w-full">
             <Card className="bg-surface/30 border border-white/5 h-full flex flex-col justify-between p-8">
               <div>
@@ -99,14 +120,11 @@ export default function ContactSection() {
             </Card>
           </div>
 
-          {/* Message Form Box (Right Column) */}
           <div className="lg:col-span-7 w-full">
             <Card className="bg-surface/30 border border-primary/20 p-8 relative">
               <h3 className="text-xl font-bold text-white tracking-wide mb-6">Send A Message</h3>
               
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                
-                {/* Name */}
                 <div className="flex flex-col gap-2 text-left">
                   <label htmlFor="name" className="text-xs font-semibold text-muted">Your Name</label>
                   <input
@@ -121,7 +139,6 @@ export default function ContactSection() {
                   />
                 </div>
 
-                {/* Email */}
                 <div className="flex flex-col gap-2 text-left">
                   <label htmlFor="email" className="text-xs font-semibold text-muted">Your Email</label>
                   <input
@@ -136,7 +153,6 @@ export default function ContactSection() {
                   />
                 </div>
 
-                {/* Message */}
                 <div className="flex flex-col gap-2 text-left">
                   <label htmlFor="message" className="text-xs font-semibold text-muted">Message</label>
                   <textarea
@@ -163,7 +179,18 @@ export default function ContactSection() {
                   </motion.div>
                 )}
 
-                {/* Submit button */}
+                {/* Error Banner */}
+                {isError && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2"
+                  >
+                    <AlertCircle className="w-5 h-5 shrink-0" />
+                    <span>Something went wrong. Please try again later.</span>
+                  </motion.div>
+                )}
+
                 <Button
                   type="submit"
                   variant="primary"
@@ -178,11 +205,9 @@ export default function ContactSection() {
                     </>
                   )}
                 </Button>
-
               </form>
             </Card>
           </div>
-
         </div>
       </Container>
     </Section>

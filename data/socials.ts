@@ -25,10 +25,5 @@ export const socialsData: SocialLink[] = [
     url: 'mailto:dhaksh2006@gmail.com',
     type: 'email'
   },
-  {
-    name: 'Google Form',
-    label: 'Feedback Form',
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSeI_9uvx9JRt9K2tUM-78i9mUrWWyYT5oTpHFucqdgqjgYFjQ/viewform?usp=publish-editor',
-    type: 'form'
-  }
+
 ];
